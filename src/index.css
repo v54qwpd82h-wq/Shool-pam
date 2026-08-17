@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #F42804;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #0a0a0b;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #FFBB05;
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0b;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}

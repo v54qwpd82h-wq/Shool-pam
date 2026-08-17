@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "A course offered by the academy",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "icon": { "type": "string", "maxLength": 50 },
+        "color": { "type": "string", "maxLength": 50 },
+        "bg": { "type": "string", "maxLength": 50 },
+        "coverPhoto": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "price": { "type": "string", "maxLength": 50 },
+        "actionUrl": { "type": "string", "maxLength": 500 },
+        "accessKey": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["title", "description", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Site announcement",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["text", "active", "createdAt", "updatedAt"]
+    },
+    "SiteScript": {
+      "title": "Site Script",
+      "description": "Custom JS/HTML injected by admin",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "content": { "type": "string", "maxLength": 10000 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name", "content", "active", "createdAt", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Admin user profiles",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "courses/{courseId}": {
+      "schema": "Course",
+      "description": "Stores all courses"
+    },
+    "announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Stores top banner announcements"
+    },
+    "scripts/{scriptId}": {
+      "schema": "SiteScript",
+      "description": "Stores custom scripts injected into the site"
+    },
+    "admins/{userId}": {
+      "schema": "Admin",
+      "description": "Stores authorized admin user IDs"
+    }
+  }
+}

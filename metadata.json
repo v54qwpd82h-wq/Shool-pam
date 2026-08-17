@@ -1,0 +1,6 @@
+{
+  "name": "NexGen Academy",
+  "description": "Plateforme éducative de formation en ligne pour maîtriser les technologies numériques, le développement web et mobile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
