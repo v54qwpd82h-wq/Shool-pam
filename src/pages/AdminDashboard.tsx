@@ -3,11 +3,12 @@ import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
-import { BookOpen, Megaphone, Code, CreditCard, LogOut, Loader2, Lock, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { BookOpen, Megaphone, Code, CreditCard, LogOut, Loader2, Lock, Eye, EyeOff, ShieldCheck, FileCode } from 'lucide-react';
 import ManageCourses from './admin/ManageCourses';
 import ManageAnnouncements from './admin/ManageAnnouncements';
 import ManageScripts from './admin/ManageScripts';
 import ManagePayments from './admin/ManagePayments';
+import ExportModel from './admin/ExportModel';
 
 const ADMIN_KEY = 'flay509';
 
@@ -147,6 +148,7 @@ export default function AdminDashboard() {
 
   const tabs = [
     { name: 'Formations', path: '/admin', icon: BookOpen },
+    { name: 'Modèl Sitpaw (HTML)', path: '/admin/model-html', icon: FileCode },
     { name: 'Paiements', path: '/admin/paiements', icon: CreditCard },
     { name: 'Annonces', path: '/admin/annonces', icon: Megaphone },
     { name: 'Scripts', path: '/admin/scripts', icon: Code },
@@ -197,6 +199,7 @@ export default function AdminDashboard() {
       <main className="flex-1 p-6 md:p-8 overflow-y-auto max-w-6xl">
         <Routes>
           <Route path="/" element={<ManageCourses />} />
+          <Route path="/model-html" element={<ExportModel />} />
           <Route path="/paiements" element={<ManagePayments />} />
           <Route path="/annonces" element={<ManageAnnouncements />} />
           <Route path="/scripts" element={<ManageScripts />} />

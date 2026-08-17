@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexGen Academy - École Numérique en Ligne</title>
+  <meta name="description" content="Formations professionnelles 100% en ligne pour maîtriser le web, le design, le montage vidéo et l'IA.">
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Couleurs & Variables */
+    :root {
+      --primary: #F42804;
+      --primary-hover: #d82000;
+      --dark: #0a0a0b;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-500: #64748b;
+      --slate-800: #1e293b;
+    }
+
+    /* BANNIERE PROMO */
+    .promo-banner {
+      background: linear-gradient(90deg, #F42804, #ff5722, #F42804);
+      color: #ffffff;
+      padding: 10px 15px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .promo-badge {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 75px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      background-color: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .logo span {
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate-800);
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+    .btn-header {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(244, 40, 4, 0.3);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .btn-header:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      padding: 60px 0 80px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244, 40, 4, 0.1);
+      border: 1px solid rgba(244, 40, 4, 0.2);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--primary);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-size: 48px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--dark);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-title span {
+      color: var(--primary);
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--slate-500);
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 25px rgba(244, 40, 4, 0.3);
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border: 2px solid var(--dark);
+      color: var(--dark);
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .btn-secondary:hover {
+      background-color: var(--dark);
+      color: #fff;
+    }
+    .hero-stats {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .stat-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      border: 4px solid #ffffff;
+    }
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+    }
+
+    /* SECTION TITLES */
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--primary);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--slate-500);
+    }
+
+    /* FORMATIONS / COURSES */
+    .courses-section {
+      padding: 80px 0;
+      background-color: #ffffff;
+    }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .course-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      border-color: rgba(244, 40, 4, 0.4);
+    }
+    .course-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background-color: var(--slate-100);
+    }
+    .course-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .course-card:hover .course-image img {
+      transform: scale(1.05);
+    }
+    .course-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .course-content {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .course-desc {
+      font-size: 14px;
+      color: var(--slate-500);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .course-footer {
+      padding-top: 18px;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .course-price-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--slate-500);
+      display: block;
+    }
+    .course-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .btn-course {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .btn-course:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* POURQUOI NOUS */
+    .features-section {
+      padding: 80px 0;
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .feature-item {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: rgba(244, 40, 4, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .feature-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: var(--slate-500);
+    }
+
+    /* PROCESS / ETAPES */
+    .steps-section {
+      padding: 80px 0;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .step-card {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 35px 25px;
+      text-align: center;
+    }
+    .step-num {
+      width: 60px;
+      height: 60px;
+      background-color: var(--primary);
+      color: #fff;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 20px rgba(244, 40, 4, 0.3);
+    }
+    .step-num.dark {
+      background-color: var(--dark);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .step-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--slate-500);
+    }
+
+    /* TEMOIGNAGES */
+    .reviews-section {
+      padding: 80px 0;
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .review-card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .review-text {
+      font-size: 14px;
+      color: var(--slate-500);
+      font-style: italic;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 42px;
+      height: 42px;
+      background: rgba(244, 40, 4, 0.15);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .review-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .review-role {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--dark);
+      color: #ffffff;
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-desc {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: 15px;
+      max-width: 320px;
+    }
+    .footer-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: #94a3b8;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 25px;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    /* BOUTON FLOTTANT WHATSAPP */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      background-color: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+      z-index: 999;
+      color: #fff;
+      transition: transform 0.2s;
+    }
+    .floating-whatsapp:hover {
+      transform: scale(1.1);
+    }
+    .floating-whatsapp svg {
+      width: 32px;
+      height: 32px;
+      fill: currentColor;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid, .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .courses-grid, .steps-grid, .reviews-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 34px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANNIERE PROMO -->
+  <div class="promo-banner">
+    <div class="container">
+      <span class="promo-badge">Promo Flash</span>
+      <span>Enskri jodi a epi jwenn <strong>20% rabè</strong> sou tout fòmasyon nou yo!</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <div class="logo-badge">N</div>
+        <span>NexGen Academy</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#accueil" class="nav-link active">Accueil</a>
+        <a href="#formations" class="nav-link">Formations</a>
+        <a href="#apropos" class="nav-link">Poukisa Nou</a>
+        <a href="#etapes" class="nav-link">Kijan pou w Enskri</a>
+        <a href="#avis" class="nav-link">Temwayaj</a>
+      </nav>
+
+      <a href="#formations" class="btn-header">Rejoindre</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="accueil" class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            Lekòl Nimrik 100% Sou Entènèt
+          </div>
+
+          <h1 class="hero-title">
+            Devlope Konpetans Ou Ak <br>
+            <span>NexGen Academy</span>
+          </h1>
+
+          <p class="hero-desc">
+            Aprann kreyasyon sit web, montaj videyo, grafik dizay, ak entèlijans atifisyèl fasilman depi sou telefòn ou oswa òdinatè w.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#formations" class="btn-primary">
+              Wè Tout Fòmasyon Yo &rarr;
+            </a>
+            <a href="https://wa.me/50941177036" target="_blank" class="btn-secondary">
+              Kontakte sou WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Sou Telefòn & PC</div>
+            </div>
+            <div>
+              <div class="stat-number">Sètifika</div>
+              <div class="stat-label">Apre Chak Kou</div>
+            </div>
+            <div>
+              <div class="stat-number">+1 500</div>
+              <div class="stat-label">Elèv Deja Fòme</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop" alt="Etidyan kap aprann">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATIONS -->
+  <section id="formations" class="courses-section">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-eyebrow">Katalòg Kou</span>
+        <h2 class="section-title">Fòmasyon Disponib Yo</h2>
+        <p class="section-subtitle">Chwazi fòmasyon ou vle a epi kòmanse aprann yon metye ki gen lavni.</p>
+      </div>
+
+      <div class="courses-grid">
+        
+        <!-- Kou 1 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=800&auto=format&fit=crop" alt="Kreyasyon Sit Web">
+            <span class="course-badge">Kòd & Web</span>
+          </div>
+          <div class="course-content">
+            <h3 class="course-title">Kreyasyon Sit Web Pwofesyonèl</h3>
+            <p class="course-desc">Aprann HTML, CSS, JavaScript ak kijan pou kreye epi vann bèl sit web bay kliyan.</p>
+            <div class="course-footer">
+              <div>
+                <span class="course-price-label">Pri</span>
+                <span class="course-price">3 500 HTG</span>
+              </div>
+              <a href="https://wa.me/50941177036?text=Mwen%20vle%20enskri%20nan%20Kou%20Web" target="_blank" class="btn-course">Enskri</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kou 2 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=800&auto=format&fit=crop" alt="Montaj Videyo">
+            <span class="course-badge">Videyo</span>
+          </div>
+          <div class="course-content">
+            <h3 class="course-title">Montaj Videyo Sou Telefòn (CapCut)</h3>
+            <p class="course-desc">Metrize tout sekrè CapCut pou fè videyo viral pou TikTok, Instagram Reels ak YouTube.</p>
+            <div class="course-footer">
+              <div>
+                <span class="course-price-label">Pri</span>
+                <span class="course-price">2 000 HTG</span>
+              </div>
+              <a href="https://wa.me/50941177036?text=Mwen%20vle%20enskri%20nan%20Kou%20Videyo" target="_blank" class="btn-course">Enskri</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kou 3 -->
+        <div class="course-card">
+          <div class="course-image">
+            <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=800&auto=format&fit=crop" alt="Grafik Dizay">
+            <span class="course-badge">Design</span>
+          </div>
+          <div class="course-content">
+            <h3 class="course-title">Grafik Dizay & Canva Pro</h3>
+            <p class="course-desc">Kreye bèl afich, logo, flyers pwofesyonèl ak vizyèl pou biznis san w pa bezwen yon gwo òdinatè.</p>
+            <div class="course-footer">
+              <div>
+                <span class="course-price-label">Pri</span>
+                <span class="course-price">2 500 HTG</span>
+              </div>
+              <a href="https://wa.me/50941177036?text=Mwen%20vle%20enskri%20nan%20Kou%20Design" target="_blank" class="btn-course">Enskri</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POUKISA NOU -->
+  <section id="apropos" class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div>
+          <span class="section-eyebrow">Avantaj Nou</span>
+          <h2 class="section-title">Poukisa Chwazi NexGen Academy ?</h2>
+          <p class="section-subtitle" style="margin-bottom: 30px;">Nou mete aksan sou pratik dirèk ak konesans w ap ka itilize imedyatman pou fè kòb.</p>
+
+          <div class="feature-item">
+            <div class="feature-icon">1</div>
+            <div>
+              <h4 class="feature-title">100% Pratik</h4>
+              <p class="feature-desc">Ou aprann pa pwojè reyèl ke w ap ka prezante bay kliyan oswa konpayi.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">2</div>
+            <div>
+              <h4 class="feature-title">Depi Sou Telefòn Ou</h4>
+              <p class="feature-desc">Ou pa bezwen gwo materyèl chè, tout kou yo fèt pou w ka swiv yo nenpòt kote.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">3</div>
+            <div>
+              <h4 class="feature-title">Sètifika & Suivi Pèsonalize</h4>
+              <p class="feature-desc">Yon gwoup prive pou ede w ak kesyon w yo epi yon sètifika apre w fin reyisi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop" alt="Pratik">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETAPES -->
+  <section id="etapes" class="steps-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Kijan Sa Mache</span>
+        <h2 class="section-title">3 Ti Etap Fasil Pou W Kòmanse</h2>
+        <p class="section-subtitle">Pa gen konplikasyon, ou ka kòmanse aprann jodi a menm.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Chwazi Kou Ou</h3>
+          <p class="step-desc">Gade lis fòmasyon yo epi chwazi sa ki koresponn ak objektif ou.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num dark">02</div>
+          <h3 class="step-title">Fè Peman An</h3>
+          <p class="step-desc">Peye fasilman pa MonCash, Natcash oswa Kat labank an sekirite.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Kòmanse Aprann</h3>
+          <p class="step-desc">Resevwa aksè imedya nan kou yo epi rantre nan kominote elèv yo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMWAYAJ -->
+  <section id="avis" class="reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Temwayaj</span>
+        <h2 class="section-title">Sa Etidyan Nou Yo Di</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p class="review-text">"Mèsi ak fòmasyon sit web la, mwen rive jwenn premye kontra m pou yon biznis nan zòn mwen an nan mwens pase 1 mwa!"</p>
+          <div class="review-user">
+            <div class="review-avatar">JD</div>
+            <div>
+              <h4 class="review-name">Jean Daniel</h4>
+              <p class="review-role">Etidyan Web</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <p class="review-text">"Kou CapCut la te trè klè. Kounye a m ap fè videyo pwofesyonèl pou plizyè paj TikTok ak biznis."</p>
+          <div class="review-user">
+            <div class="review-avatar">ML</div>
+            <div>
+              <h4 class="review-name">Marie Lourdes</h4>
+              <p class="review-role">Kreyatris Kontni</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <p class="review-text">"Eksplikasyon yo fèt an kreyòl senp. Menm si w pa t janm fè kòd oswa grafik dizay anvan, w ap konprann fasil."</p>
+          <div class="review-user">
+            <div class="review-avatar">RP</div>
+            <div>
+              <h4 class="review-name">Ronald Pierre</h4>
+              <p class="review-role">Etidyan Grafik</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color: #fff;">
+            <div class="logo-badge">N</div>
+            <span>NexGen Academy</span>
+          </div>
+          <p class="footer-desc">
+            Platfòm edikasyon sou entènèt pou ede jèn yo devlope bonjan konpetans dijital pou yo ka jwenn travay oswa lanse biznis yo.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Lyen Rapid</h4>
+          <ul class="footer-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#formations">Fòmasyon</a></li>
+            <li><a href="#apropos">Poukisa Nou</a></li>
+            <li><a href="#avis">Temwayaj</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kontak & Èd</h4>
+          <p style="color: #94a3b8; font-size: 14px; margin-bottom: 8px;">WhatsApp: +509 41 17 7036</p>
+          <p style="color: #94a3b8; font-size: 14px; margin-bottom: 8px;">Email: contact@nexgenacademy.com</p>
+          <p style="color: #94a3b8; font-size: 14px;">Disponib 7j/7 pou ede w</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 NexGen Academy. Tout dwa rezève.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOUTON WHATSAPP -->
+  <a href="https://wa.me/50941177036" target="_blank" class="floating-whatsapp" aria-label="Kontakte sou WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
