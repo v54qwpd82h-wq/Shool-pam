@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique E-commerce</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+  <!-- Nav E-commerce -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="font-black text-2xl tracking-tighter">STORE.</div>
+      <div class="hidden md:flex gap-6 font-medium text-sm">
+        <a href="#" class="hover:text-blue-600">Nouveautés</a>
+        <a href="#" class="hover:text-blue-600">Hommes</a>
+        <a href="#" class="hover:text-blue-600">Femmes</a>
+        <a href="#" class="text-red-500">Soldes</a>
+      </div>
+      <div class="flex gap-4">
+        <button class="text-gray-600 hover:text-black">Panier (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bannière -->
+  <div class="bg-blue-600 text-white py-16 px-4 text-center">
+    <h1 class="text-4xl md:text-5xl font-black mb-4 uppercase">Nouvelle Collection</h1>
+    <p class="mb-8 text-blue-100">Découvrez les tendances de la saison.</p>
+    <button class="bg-white text-blue-600 px-8 py-3 font-bold uppercase text-sm tracking-wider hover:bg-gray-100">
+      Acheter maintenant
+    </button>
+  </div>
+
+  <!-- Grille Produits -->
+  <main class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold mb-8">Tendances du moment</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <!-- Produit 1 -->
+      <div class="group">
+        <div class="aspect-[3/4] bg-gray-200 mb-4 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" class="object-cover w-full h-full group-hover:scale-105 transition-transform">
+          <span class="absolute top-2 left-2 bg-black text-white text-xs font-bold px-2 py-1 uppercase">Nouveau</span>
+        </div>
+        <h3 class="font-bold">T-Shirt Basique</h3>
+        <p class="text-gray-500 mb-2">Coton Bio</p>
+        <p class="font-black">29.99 €</p>
+      </div>
+
+      <!-- Produit 2 -->
+      <div class="group">
+        <div class="aspect-[3/4] bg-gray-200 mb-4 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" class="object-cover w-full h-full group-hover:scale-105 transition-transform">
+        </div>
+        <h3 class="font-bold">Sweat Minimaliste</h3>
+        <p class="text-gray-500 mb-2">Gris Chiné</p>
+        <p class="font-black">49.99 €</p>
+      </div>
+
+      <!-- Produit 3 -->
+      <div class="group">
+        <div class="aspect-[3/4] bg-gray-200 mb-4 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" class="object-cover w-full h-full group-hover:scale-105 transition-transform">
+          <span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 uppercase">-20%</span>
+        </div>
+        <h3 class="font-bold">Veste en Jean</h3>
+        <p class="text-gray-500 mb-2">Denim Bleu</p>
+        <div class="flex gap-2">
+          <p class="font-black text-red-500">63.99 €</p>
+          <p class="text-gray-400 line-through text-sm">79.99 €</p>
+        </div>
+      </div>
+
+      <!-- Produit 4 -->
+      <div class="group">
+        <div class="aspect-[3/4] bg-gray-200 mb-4 overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1542272604-780c96852dmac?w=600&q=80" class="object-cover w-full h-full group-hover:scale-105 transition-transform">
+        </div>
+        <h3 class="font-bold">Sneakers Urbaines</h3>
+        <p class="text-gray-500 mb-2">Cuir Blanc</p>
+        <p class="font-black">89.99 €</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-12 text-center">
+    <div class="font-black text-2xl mb-4">STORE.</div>
+    <p class="text-gray-400 text-sm">© 2026 Store. E-commerce template.</p>
+  </footer>
+
+</body>
+</html>

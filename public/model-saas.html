@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application SaaS</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0A0A0A] text-white font-sans antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-white/10 px-6 py-4 flex justify-between items-center">
+    <div class="font-bold text-xl flex items-center gap-2">
+      <div class="w-6 h-6 bg-indigo-500 rounded-md"></div>
+      Nexus
+    </div>
+    <div class="hidden md:flex gap-6 text-sm text-gray-400">
+      <a href="#" class="hover:text-white">Produit</a>
+      <a href="#" class="hover:text-white">Tarifs</a>
+      <a href="#" class="hover:text-white">Ressources</a>
+    </div>
+    <div class="flex gap-4">
+      <button class="text-sm font-medium hover:text-gray-300">Connexion</button>
+      <button class="bg-white text-black text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-200">Essayer gratuitement</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="max-w-5xl mx-auto px-6 py-24 text-center">
+    <div class="inline-block border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full mb-8">
+      Nouveau : Lancement de l'IA v2.0
+    </div>
+    <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-tight">
+      Optimisez votre <br>
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">workflow quotidien.</span>
+    </h1>
+    <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+      La plateforme tout-en-un pour gérer vos projets, collaborer avec votre équipe et automatiser vos tâches rébarbatives.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-8 py-3 rounded-lg text-lg">
+        Commencer maintenant
+      </button>
+      <button class="bg-white/5 border border-white/10 hover:bg-white/10 font-medium px-8 py-3 rounded-lg text-lg">
+        Voir la démo
+      </button>
+    </div>
+
+    <!-- Dashboard Mockup -->
+    <div class="mt-20 rounded-2xl border border-white/10 bg-[#111] p-2 shadow-2xl relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent z-10 top-1/2"></div>
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80" class="rounded-xl opacity-80" alt="Dashboard App">
+    </div>
+  </main>
+
+  <!-- Features Grid -->
+  <section class="max-w-6xl mx-auto px-6 py-24 border-t border-white/5">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+        <div class="w-12 h-12 bg-indigo-500/20 text-indigo-400 rounded-xl flex items-center justify-center mb-6 text-2xl">⚡</div>
+        <h3 class="text-xl font-bold mb-2">Ultra Rapide</h3>
+        <p class="text-gray-400 text-sm">Notre infrastructure est conçue pour la vitesse. Pas de temps de chargement.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+        <div class="w-12 h-12 bg-cyan-500/20 text-cyan-400 rounded-xl flex items-center justify-center mb-6 text-2xl">🔒</div>
+        <h3 class="text-xl font-bold mb-2">Sécurisé</h3>
+        <p class="text-gray-400 text-sm">Vos données sont chiffrées de bout en bout et hébergées localement.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+        <div class="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center mb-6 text-2xl">🤖</div>
+        <h3 class="text-xl font-bold mb-2">Intégration IA</h3>
+        <p class="text-gray-400 text-sm">Générez des rapports et des résumés automatiquement avec notre IA.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
